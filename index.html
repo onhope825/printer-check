@@ -241,7 +241,11 @@ function show(id, push = true) {
   if (n.alert) h += `<div class="alert">${n.alert}</div>`;
   if (n.cmp) h += CMP;
   if (n.info) h += `<div class="info">${n.info}</div>`;
-  if (n.steps) h += `<div class="steps">` + n.steps.map(([ic, t, d, url, ut, img]) =>
+  // 앞 화면에서 이미 진단 프로그램을 안내했으면 다시 보여 주지 않음
+  const isDiag = s => s[1] === DIAG[1];
+  const diagShown = path.slice(0, -1).some(p => (N[p].steps || []).some(isDiag));
+  const steps = (n.steps || []).filter(s => !(diagShown && isDiag(s)));
+  if (steps.length) h += `<div class="steps">` + steps.map(([ic, t, d, url, ut, img]) =>
     `<div class="step"><div class="num">${ic}</div><div><div class="t">${t}</div>${d ? `<div class="d">${d}</div>` : ""}${img ? `<img src="${img}" alt="${t} 예시">` : ""}${url ? `<a class="go" href="${url}" target="_blank" rel="noopener">${ut}</a>` : ""}</div></div>`).join("") + `</div>`;
   if (n.tiles) h += `<div class="tiles">` + n.tiles.map(([ic, lb, to, sub, cls]) =>
     `<button type="button" class="tile ${cls || ""}" data-to="${to}"><span class="ic">${ic}</span><span><span class="lb">${lb}</span>${sub ? `<span class="sub">${sub}</span>` : ""}</span></button>`).join("") + `</div>`;
