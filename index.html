@@ -241,10 +241,10 @@ function show(id, push = true) {
   if (n.alert) h += `<div class="alert">${n.alert}</div>`;
   if (n.cmp) h += CMP;
   if (n.info) h += `<div class="info">${n.info}</div>`;
-  // 앞 화면에서 이미 진단 프로그램을 안내했으면 다시 보여 주지 않음
+  // 앞 화면에서 이미 진단 프로그램을 안내했으면 진단·소모품 정보 출력을 다시 보여 주지 않음
   const isDiag = s => s[1] === DIAG[1];
   const diagShown = path.slice(0, -1).some(p => (N[p].steps || []).some(isDiag));
-  const steps = (n.steps || []).filter(s => !(diagShown && isDiag(s)));
+  const steps = (n.steps || []).filter(s => !(diagShown && (isDiag(s) || s[1] === INFO[1])));
   if (steps.length) h += `<div class="steps">` + steps.map(([ic, t, d, url, ut, img]) =>
     `<div class="step"><div class="num">${ic}</div><div><div class="t">${t}</div>${d ? `<div class="d">${d}</div>` : ""}${img ? `<img src="${img}" alt="${t} 예시">` : ""}${url ? `<a class="go" href="${url}" target="_blank" rel="noopener">${ut}</a>` : ""}</div></div>`).join("") + `</div>`;
   if (n.tiles) h += `<div class="tiles">` + n.tiles.map(([ic, lb, to, sub, cls]) =>
