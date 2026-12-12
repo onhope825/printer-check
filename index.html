@@ -65,7 +65,7 @@
 </head>
 <body>
 <header><b>🖨️ 진단 프로그램</b></header>
-<nav>
+<nav id="nav">
   <button type="button" id="back">← 이전</button>
   <button type="button" id="home">🏠 처음</button>
 </nav>
@@ -259,6 +259,7 @@ function show(id, push = true) {
   app.querySelectorAll("[data-to]").forEach(b => b.onclick = () => show(b.dataset.to));
   window.scrollTo(0, 0);
   document.getElementById("back").style.display = path.length > 1 ? "" : "none";
+  document.getElementById("nav").style.display = id === "home" ? "none" : "";  // 첫 화면엔 이전·처음 불필요
 }
 document.getElementById("back").onclick = () => { if (path.length > 1) { path.pop(); show(path[path.length - 1], false); } };
 document.getElementById("home").onclick = () => { path = []; show("home"); };
