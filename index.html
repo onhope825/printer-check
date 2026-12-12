@@ -54,6 +54,9 @@
   a.btn.buy { border-color:var(--ok); color:var(--ok); }
   a.btn.talk { background:#fee500; border-color:#fee500; color:#191600; }
   a.btn .price { margin-left:auto; font-size:16px; color:var(--text); white-space:nowrap; }
+  a.btn .thumb { width:80px; height:80px; object-fit:contain; border-radius:8px; background:#fff; flex:none; }
+  a.btn .cart { margin-left:auto; font-size:22px; flex:none; }
+  a.btn .price + .cart { margin-left:8px; }
   a.btn:hover, button.btn:hover, a.btn:focus-visible, button.btn:focus-visible { outline:3px solid #9cc0f5; }
   .sec { font-size:15px; font-weight:800; color:var(--muted); margin:20px 0 8px; }
 
@@ -98,7 +101,8 @@ const P = {
 };
 
 const a = (url, text, cls = "") => `<a class="btn ${cls}" href="${url}" target="_blank" rel="noopener">${text}</a>`;
-const buy = list => list.map(([n, id, p]) => a(S + id, `🛒 ${n}${p ? `<span class="price">${p}</span>` : ""}`, "buy")).join("");
+// 상품 버튼: 스토어 대표 사진(img/상품번호.jpg) + 이름 + 가격 + 장바구니
+const buy = list => list.map(([n, id, p]) => a(S + id, `<img class="thumb" src="img/${id}.jpg" alt="">${n}${p ? `<span class="price">${p}</span>` : ""}<span class="cart">🛒</span>`, "buy")).join("");
 const talk = (t = "상담원에게 사진·영상 보내기") => a(KAKAO_URL, `💬 ${t}`, "talk");
 const BELT_ALERT = "전사벨트와 정착기는 꼭 함께 바꾸세요.<br>하나만 바꾸면 인쇄 품질이 좋아지지 않을 수 있고, 나중에 나머지를 또 바꾸게 되어 비용이 두 번 들어요.";
 const DIAG = [ "🩺", "삼성 진단 프로그램 실행", "PC에 설치하고 실행하면 오류·교체 메시지가 나옵니다", L.diag, "프로그램 받기" ];
@@ -210,7 +214,7 @@ const N = {
     ["✅", "네, 장착돼 있어요", "refill"], ["❌", "아니요, 정품 그대로예요", "refill_no"], ["🤔", "장착됐는지 어떻게 알 수 있나요?", "refill_how", "", "wide"]] },
 refill_how: { icon: "🔍", title: "만능키트 장착 확인법",    steps: [["1", "토너를 모두 빼 주세요", ""], ["2", "앞 도어를 닫아 주세요", ""], ["3", "프린터 반응을 봐 주세요", "토너가 없어도 인식하면 만능키트가 장착된 프린터예요"]],    tiles: [["✅", "토너 없이도 인식돼요", "refill", "만능키트 장착"], ["❌", "\"토너 장착\" 메시지가 떠요", "refill_no", "정품 그대로"], ["🤔", "그래도 모르겠어요", "refill_unk", "", "wide"]] },
   refill_no: { icon: "🛠️", title: "만능키트 안내", lead: "만능키트를 장착하면 토너를 리필해서 계속 쓸 수 있어요",
-    btns: a(S + "5216542044", "🛒 만능키트 교체 서비스 (프린터 C510·C513·C513W)", "buy") + a(S + "4907604396", "🛒 만능키트 교체 서비스 (복합기 C563W·C563FW)", "buy"), tiles: [
+    btns: buy([["만능키트 교체 서비스 (프린터 C510·C513·C513W)", "5216542044", ""], ["만능키트 교체 서비스 (복합기 C563W·C563FW)", "4907604396", ""]]), tiles: [
     ["💬", "만능키트 상담하기", "refill_unk"], ["🛒", "키트 없이 새 토너 사기", "b_supply"]] },
   refill_unk: { icon: "🤔", title: "상담원이 확인해 드려요", lead: "모델명과 구매처를 알려 주세요", btns: talk("상담원에게 물어보기") },
   refill: { icon: "🧪", title: "리필 방법", lead: "💡 카트리지 윗면에 영문 SAMSUNG이 크게 있으면 정품, 없으면 재생이에요",
