@@ -16,7 +16,7 @@
   h1 { font-size:22px; margin:4px 0 6px; line-height:1.3; }
   .lead { color:var(--muted); margin:0 0 18px; font-size:15px; }
   h1 .lead { font-size:16px; font-weight:600; margin:0 0 0 8px; }
-  .big-icon { font-size:42px; line-height:1; margin-bottom:6px; }
+  .big-icon { font-size:34px; line-height:1; margin-right:8px; vertical-align:-5px; }
 
   /* 큰 그림 버튼 */
   .tiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -237,10 +237,11 @@ function show(id, push = true) {
   const n = N[id];
   if (!n) { console.error("없는 단계:", id); return; }
   if (push && path[path.length - 1] !== id) path.push(id);
-  let h = n.icon ? `<div class="big-icon">${n.icon}</div>` : "";
+  let h = "";
+  const ic = n.icon ? `<span class="big-icon">${n.icon}</span>` : "";  // 아이콘은 제목 옆 같은 줄
   // 짧은 설명은 제목 옆 같은 줄에
   const shortLead = n.lead && n.lead.length <= 15;
-  h += shortLead ? `<h1>${n.title}<span class="lead">${n.lead}</span></h1>` : `<h1>${n.title}</h1>` + (n.lead ? `<p class="lead">${n.lead}</p>` : "");
+  h += shortLead ? `<h1>${ic}${n.title}<span class="lead">${n.lead}</span></h1>` : `<h1>${ic}${n.title}</h1>` + (n.lead ? `<p class="lead">${n.lead}</p>` : "");
   if (n.alert) h += `<div class="alert">${n.alert}</div>`;
   if (n.cmp) h += CMP;
   if (n.info) h += `<div class="info">${n.info}</div>`;
