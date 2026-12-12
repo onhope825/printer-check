@@ -100,6 +100,7 @@ const P = {
 const a = (url, text, cls = "") => `<a class="btn ${cls}" href="${url}" target="_blank" rel="noopener">${text}</a>`;
 const buy = list => list.map(([n, id, p]) => a(S + id, `🛒 ${n}${p ? `<span class="price">${p}</span>` : ""}`, "buy")).join("");
 const talk = (t = "상담원에게 사진·영상 보내기") => a(KAKAO_URL, `💬 ${t}`, "talk");
+const BELT_ALERT = "전사벨트와 정착기는 꼭 함께 바꾸세요.<br>하나만 바꾸면 인쇄 품질이 좋아지지 않을 수 있고, 나중에 나머지를 또 바꾸게 되어 비용이 두 번 들어요.";
 const DIAG = [ "🩺", "삼성 진단 프로그램 실행", "PC에 설치하고 실행하면 오류·교체 메시지가 나옵니다", L.diag, "프로그램 받기" ];
 const INFO = [ "📄", "소모품 정보 출력", "프린터 전용(C510·C513·C513W): 초록 버튼 15초 → 깜빡임이 빨라지면 손 떼기<br>복합기(C563W·C563FW): 메뉴 → 시스템 설정 → 리포트 → 소모품 정보" ];
 
@@ -141,7 +142,7 @@ const N = {
   r_drum_still: { icon: "🥁", title: "새 드럼인데 계속 떠요",
     steps: [["1", "드럼을 빼서 끝까지 다시 끼우기", "전원을 껐다 켜 주세요"], ["2", "그래도 뜨면 모델에 따라", "복합기(C563W·C563FW): 초기화 영상<br>프린터 전용(C510·C513·C513W): 원격으로 도와드려요"]],
     btns: a(L.resetVideo, "▶ 초기화 영상 (복합기)") + talk("원격 요청 (프린터 전용)") },
-  r_belt: { icon: "🔁", title: "전사벨트·정착기 교체", alert: "두 부품을 함께 바꾸세요. 하나만 바꾸면 인쇄 품질이 떨어질 수 있어요.",
+  r_belt: { icon: "🔁", title: "전사벨트·정착기 교체", alert: BELT_ALERT,
     btns: buy(P.parts.slice(0, 2)), more: [["교체를 맡기고 싶어요", "repair"]] },
   r_toner: { icon: "🎨", title: "토너 교체 메시지", lead: "만능키트 장착 프린터는 토너가 항상 100%로 나와요. 리필이면 충분해요.",
     tiles: [["🧪", "리필하기", "refill_q"], ["🛒", "토너 사기", "b_supply"]] },
@@ -201,7 +202,8 @@ const N = {
   b_recyc: { icon: "♻️", title: "재생 토너", btns: buy(P.recyc) },
   b_mod: { icon: "⚙️", title: "만능키트용 토너", lead: "흑백 프린터용 (컬러용은 상담원에게 문의)", btns: buy(P.mod) },
   b_powder: { icon: "🧪", title: "리필 파우더", lead: "옵션에서 필요한 색을 고르세요", btns: buy(P.powder) },
-  b_parts: { icon: "🔁", title: "부품", btns: buy(P.parts) },
+  b_parts: { icon: "🔁", title: "부품", alert: BELT_ALERT,
+    btns: `<b>전사벨트 + 정착기 (함께 구매)</b>` + buy(P.parts.slice(0, 2)) + `<b style="margin-top:10px">폐토너통</b>` + buy(P.parts.slice(2)) },
 
   // 6. 리필 방법 — 먼저 만능키트 장착 여부 확인
   refill_q: { icon: "🧪", title: "만능키트가 장착된 프린터인가요?", lead: "리필 가능 프린터로 구매하셨으면 만능키트가 장착돼 있어요", tiles: [
