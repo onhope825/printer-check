@@ -201,15 +201,19 @@ const N = {
   b_printer: { icon: "🖨️", title: "프린터", lead: "인쇄만 가능한 모델", btns: buy(P.printer) },
   b_mfp: { icon: "📠", title: "복합기", lead: "인쇄 + 복사 + 스캔", btns: buy(P.mfp) },
   b_supply: { icon: "🧰", title: "소모품", tiles: [
-    ["img:11379083822", "드럼", "b_drum"], ["img:6942295507", "정품 번들 토너", "b_bundle"], ["img:11356272469", "재생 토너", "b_recyc"], ["img:7696924739+7696877599+7696870643", "만능키트용 토너", "b_mod"],
-    ["img:5116847445", "리필 파우더", "b_powder"], ["img:6938492298+6956813325+5701158204", "벨트·정착기·폐토너통", "b_parts"]] },
+    ["img:11379083822", "드럼", "b_drum"], ["img:6938492298", "전사벨트", "b_belt"], ["img:6956813325", "정착기", "b_fuser"], ["img:5701158204", "폐토너통", "b_waste"],
+    ["img:5116847445", "리필 파우더", "b_powder", "", "wide"],  // 만능키트용 토너(b_mod)는 재생토너 준비되면 다시 넣기
+    ["img:6942295507", "정품 토너", "b_bundle"], ["img:11356272469", "재생 토너", "b_recyc"]] },
   b_drum: { icon: "🥁", title: "드럼(이미징유닛)", lead: "차이는 가격이에요. 모든 모델 공용.", btns: buy(P.drum) },
   b_bundle: { icon: "🎨", title: "정품 번들 토너", lead: "새 프린터에 들어 있던 정품. 새 정품보다 저렴해요.", btns: buy(P.bundle) },
   b_recyc: { icon: "♻️", title: "재생 토너", btns: buy(P.recyc) },
   b_mod: { icon: "⚙️", title: "만능키트용 토너", lead: "흑백 프린터용 (컬러용은 상담원에게 문의)", btns: buy(P.mod) },
   b_powder: { icon: "🧪", title: "리필 파우더", lead: "옵션에서 필요한 색을 고르세요", btns: buy(P.powder) },
-  b_parts: { icon: "🔁", title: "부품", alert: BELT_ALERT,
-    btns: `<b>전사벨트 + 정착기 (함께 구매)</b>` + buy(P.parts.slice(0, 2)) + `<b style="margin-top:10px">폐토너통</b>` + buy(P.parts.slice(2)) },
+  b_belt: { icon: "🔁", title: "전사벨트", alert: BELT_ALERT,
+    btns: buy(P.parts.slice(0, 1)) + `<b style="margin-top:10px">함께 바꿀 정착기</b>` + buy(P.parts.slice(1, 2)) },
+  b_fuser: { icon: "🔥", title: "정착기", alert: BELT_ALERT,
+    btns: buy(P.parts.slice(1, 2)) + `<b style="margin-top:10px">함께 바꿀 전사벨트</b>` + buy(P.parts.slice(0, 1)) },
+  b_waste: { icon: "🗑️", title: "폐토너통", btns: buy(P.parts.slice(2)) },
 
   // 6. 리필 방법 — 먼저 만능키트 장착 여부 확인
   refill_q: { icon: "🧪", title: "만능키트가 장착된 프린터인가요?", lead: "리필 가능 프린터로 구매하셨으면 만능키트가 장착돼 있어요", tiles: [
