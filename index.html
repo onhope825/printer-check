@@ -279,6 +279,9 @@ document.getElementById("home").onclick = () => { path = []; show("home"); };
 // 자체 점검: 모든 버튼이 있는 단계로 이어지는지
 for (const [id, n] of Object.entries(N)) for (const x of [...(n.tiles || []), ...(n.more || [])]) { const to = n.tiles && n.tiles.includes(x) ? x[2] : x[1]; console.assert(N[to], `끊긴 연결: ${id} → ${to}`); }
 show("home");
+// PC 프로그램(PrinterCare)이 ?s=화면id 로 열면 그 화면부터 (이전 버튼은 첫 화면으로)
+const start = new URLSearchParams(location.search).get("s");
+if (start && N[start] && start !== "home") show(start);
 </script>
 </body>
 </html>
